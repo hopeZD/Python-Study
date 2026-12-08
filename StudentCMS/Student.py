@@ -15,7 +15,7 @@ class Student:
         self.desc = desc
 
     def __str__(self):
-        return f'name:{self.name}, gender:{self.gender}, age:{self.age}, phone:{self.phone} , desc:{self.desc}'
+        return f'姓名:{self.name}, 性别:{self.gender}, 年龄:{self.age}, 手机号:{self.phone} , 详细描述:{self.desc}'
 
 if __name__ == '__main__':
     s = Student(name='乔峰', gender='男', age=38, phone='18013971120', desc='丐帮帮主')

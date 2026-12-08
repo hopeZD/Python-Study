@@ -1,4 +1,4 @@
-from StudentCMS import Student, StudentCMS
+from StudentCMS import StudentCMS
 
 if __name__ == '__main__':
     stu_cms = StudentCMS()

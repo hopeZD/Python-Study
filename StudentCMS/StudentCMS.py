@@ -1,4 +1,4 @@
-import Student
+from Student import Student
 
 class StudentCMS(object):
     def __init__(self):
@@ -17,7 +17,15 @@ class StudentCMS(object):
         print('*' * 50)
 
     def add_student(self):
-        pass
+        name = input('请输入学生姓名：')
+        gender = input('请输入学生性别：')
+        age = int(input('请输入学生年龄：'))
+        phone = input('请输入手机号码：')
+        desc = input('请输入描述信息: ')
+
+        stu = Student(name, gender, age, phone, desc)
+        self.stu_list.append(stu)
+        print('添加{name}学生信息成功\n'.format(name=name))
 
     def del_student(self):
         pass
@@ -29,7 +37,12 @@ class StudentCMS(object):
         pass
 
     def search_all_student(self):
-        pass
+        if len(self.stu_list) == 0:
+            print('暂无学生信息， 请添加后查询！')
+        else:
+            for stu in self.stu_list:
+                print(stu)
+            print()
 
     def save_student(self):
         pass
