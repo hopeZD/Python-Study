@@ -16,7 +16,51 @@ class StudentCMS(object):
         print('\t0.退出系统')
         print('*' * 50)
 
+    def add_student(self):
+        pass
 
-if __name__ == '__main__':
-    cms = StudentCMS()
-    cms.show_view()
+    def del_student(self):
+        pass
+
+    def update_student(self):
+        pass
+
+    def search_one_student(self):
+        pass
+
+    def search_all_student(self):
+        pass
+
+    def save_student(self):
+        pass
+
+    def start(self):
+
+        while True:
+            self.show_view()
+            input_num = input('请输入您要操作的编号：')
+            if input_num == '1':
+                print('添加学生信息\n')
+                self.add_student()
+            elif input_num == '2':
+                print('删除学生信息\n')
+                self.del_student()
+            elif input_num == '3':
+                print('修改学生信息\n')
+                self.update_student()
+            elif input_num == '4':
+                print('查询单个学生信息\n')
+                self.search_one_student()
+            elif input_num == '5':
+                print('查询全部学生信息\n')
+                self.search_all_student()
+            elif input_num == '6':
+                print('保存学生信息\n')
+                self.save_student()
+            elif input_num == '0':
+                result = input('您确定要退出吗？(Y/N)')
+                if result.lower() == 'y':
+                    print('谢谢您的使用，期待下次再会！')
+                    break
+            else:
+                print('录入有误，请从新录入！')
