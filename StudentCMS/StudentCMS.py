@@ -43,7 +43,17 @@ class StudentCMS(object):
             print('查无此人，请检查后重新删除\n')
 
     def update_student(self):
-        pass
+        upd_name = input('请输入要修改学生的姓名：')
+        for stu in self.stu_list:
+            if stu.name == upd_name:
+                stu.age = input('请输入修改后的年龄：')
+                stu.gender = input('请输入修改后的性别：')
+                stu.phone = input('请输入修改后的电话：')
+                stu.desc = input('请输入修改后描述信息：')
+                print(f'学员{upd_name}信息修改成功\n')
+                break
+        else:
+            print('查无此人，请检查后重新修改\n')
 
     def search_one_student(self):
         pass
@@ -71,7 +81,7 @@ class StudentCMS(object):
                 #print('删除学生信息\n')
                 self.del_student()
             elif input_num == '3':
-                print('修改学生信息\n')
+                #print('修改学生信息\n')
                 self.update_student()
             elif input_num == '4':
                 print('查询单个学生信息\n')
