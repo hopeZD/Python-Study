@@ -2,7 +2,12 @@ from Student import Student
 
 class StudentCMS(object):
     def __init__(self):
-        self.stu_list = []
+        self.stu_list = [
+            Student(name='乔峰', gender ='男', age=40, phone='111', desc='英雄'),
+            Student(name='杨过', gender ='男', age=20, phone='222', desc='帅'),
+            Student(name='令狐冲', gender ='男', age=30, phone='333', desc='洒脱'),
+            Student(name='风青杨', gender='男', age=70, phone='444', desc='神秘')
+        ]
 
     def show_view(self):
         print('*'*50)
@@ -28,7 +33,14 @@ class StudentCMS(object):
         print('添加{name}学生信息成功\n'.format(name=name))
 
     def del_student(self):
-        pass
+        del_name = input('请输入要删除的学生姓名：')
+        for stu in self.stu_list:
+            if stu.name == del_name:
+                self.stu_list.remove(stu)
+                print(f'学员{stu.name}信息删除成功\n')
+                break
+        else:
+            print('查无此人，请检查后重新删除\n')
 
     def update_student(self):
         pass
@@ -56,7 +68,7 @@ class StudentCMS(object):
                 print('添加学生信息\n')
                 self.add_student()
             elif input_num == '2':
-                print('删除学生信息\n')
+                #print('删除学生信息\n')
                 self.del_student()
             elif input_num == '3':
                 print('修改学生信息\n')
