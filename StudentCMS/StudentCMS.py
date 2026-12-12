@@ -73,7 +73,9 @@ class StudentCMS(object):
             print()
 
     def save_student(self):
-        pass
+        with open('./stu_data.txt', 'w', encoding='utf-8') as dest_f:
+            stu_dict = [stu.__dict__ for stu in self.stu_list]
+            dest_f.write(str(stu_dict))
 
     def start(self):
 
@@ -96,11 +98,12 @@ class StudentCMS(object):
                 print('查询全部学生信息\n')
                 self.search_all_student()
             elif input_num == '6':
-                print('保存学生信息\n')
                 self.save_student()
+                print('保存学生信息成功\n')
             elif input_num == '0':
                 result = input('您确定要退出吗？(Y/N)')
                 if result.lower() == 'y':
+                    self.save_student()
                     print('谢谢您的使用，期待下次再会！')
                     break
             else:
