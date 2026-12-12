@@ -56,7 +56,13 @@ class StudentCMS(object):
             print('查无此人，请检查后重新修改\n')
 
     def search_one_student(self):
-        pass
+        search_name = input('请输入要查找的学生姓名：')
+        for stu in self.stu_list:
+            if stu.name == search_name:
+                print(stu)
+                break
+        else:
+            print('查无此人，请检查后重新查找\n')
 
     def search_all_student(self):
         if len(self.stu_list) == 0:
