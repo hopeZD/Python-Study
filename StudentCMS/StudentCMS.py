@@ -1,15 +1,16 @@
 from Student import Student
-
+import time
 class StudentCMS(object):
     def __init__(self):
         self.stu_list = [
-            Student(name='乔峰', gender ='男', age=40, phone='111', desc='英雄'),
-            Student(name='杨过', gender ='男', age=20, phone='222', desc='帅'),
-            Student(name='令狐冲', gender ='男', age=30, phone='333', desc='洒脱'),
-            Student(name='风青杨', gender='男', age=70, phone='444', desc='神秘')
+            # Student(name='乔峰', gender ='男', age=40, phone='111', desc='英雄'),
+            # Student(name='杨过', gender ='男', age=20, phone='222', desc='帅'),
+            # Student(name='令狐冲', gender ='男', age=30, phone='333', desc='洒脱'),
+            # Student(name='风青杨', gender='男', age=70, phone='444', desc='神秘')
         ]
 
-    def show_view(self):
+    @staticmethod
+    def show_view():
         print('*'*50)
         print('学生管理系统V2.0')
         print('\t1.添加学员')
@@ -77,10 +78,25 @@ class StudentCMS(object):
             stu_dict = [stu.__dict__ for stu in self.stu_list]
             dest_f.write(str(stu_dict))
 
+    def load_student(self):
+        try:
+            with open('./stu_data.txt', 'r', encoding='utf-8') as src_f:
+                stu_data = src_f.read()
+                stu_list = eval(stu_data)
+                if len(stu_list) == 0:
+                    stu_list = []
+                self.stu_list = [Student(**stu_dict) for stu_dict in stu_list]
+        except:
+            with open('./stu_data.txt', 'w', encoding='utf-8') as src_f:
+                pass
+
     def start(self):
+        self.load_student()
 
         while True:
-            self.show_view()
+            time.sleep(1)
+
+            StudentCMS.show_view()
             input_num = input('请输入您要操作的编号：')
             if input_num == '1':
                 print('添加学生信息\n')
